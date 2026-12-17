@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-17
+
+### Fixed
+
+- `AI-SETUP.md` update steps now keep both the Sync registry and the Developer overrides
+  sections of the installed `SKILL.md`, warn about files edited by hand before replacing
+  anything, and report what was kept, merged, or replaced.
+
+### Changed
+
+- README explains how to check for and apply updates.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

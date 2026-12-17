@@ -1,7 +1,7 @@
 # developer-skill
 
 [![CI](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A one-package skill that makes an AI coding agent work like a senior developer: clean code,
@@ -90,8 +90,15 @@ scripts/validate-skill.mjs  Checks that the skill files are consistent
 
 ## Updating
 
-Point your AI at `AI-SETUP.md` again. It compares versions, shows the changelog, and updates
-the files while keeping the rules your project has learned in its Sync registry.
+Updates are not automatic. Watch the repository's releases on GitHub to hear about new
+versions, then ask your AI inside your project:
+
+> Read https://github.com/m3lloo/developer-skill/blob/main/AI-SETUP.md and update the
+> developer skill in this project.
+
+It compares versions, shows the changelog, warns you about files you edited by hand, and
+asks before changing anything. It always keeps your project's **Sync registry** and
+**Developer overrides** sections.
 
 ## Contributing
 

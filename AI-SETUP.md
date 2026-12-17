@@ -51,14 +51,25 @@ What the folder contains (all of it is copied):
 
 1. Read the installed `developer/VERSION` and the source `developer/VERSION`.
 2. Same version: tell the user it is up to date and stop.
-3. Older: tell the user what changed (read this repo's `CHANGELOG.md`) and ask before
-   updating. To update, replace every file **except** the installed `SKILL.md`'s
-   `## Sync registry` section, which holds rules learned for that project. Copy the new
-   `SKILL.md`, then put the user's existing registry entries back under the new
-   `## Sync registry` heading. Never discard their entries.
-4. If the destination exists and is **not** this skill, ask the user before overwriting.
-   For `AGENTS.md`, never replace the file; only append, and skip if a
-   `## Developer skill` section already exists.
+3. Older: read this repo's `CHANGELOG.md`, summarise what changed since the installed version,
+   and **ask before updating**.
+4. **Check for local edits first.** Compare the installed files with the files of the installed
+   version (from the repo's git history or tag `v<installed version>`). If you cannot compare,
+   treat every file as possibly edited. List any file the user changed by hand and ask, per
+   file: keep their version, merge, or overwrite. Never overwrite silently.
+5. Replace the skill files with the new ones, **except** these two sections of the installed
+   `SKILL.md`, which hold the project's own rules and must survive every update:
+   - `## Sync registry` (rules learned for this project)
+   - `## Developer overrides` (rules the developer waived)
+
+   Copy the new `SKILL.md`, then put the user's existing entries back under the new headings,
+   unchanged. Never discard, reword, or reorder them. If the new `SKILL.md` has no heading for
+   one of them, add the heading back.
+6. If the destination exists and is **not** this skill, ask the user before overwriting. For
+   `AGENTS.md`, never replace the file; only append, and skip if a `## Developer skill`
+   section already exists.
+7. Report: old and new version, the changelog highlights, the sections you preserved (with
+   the number of entries in each), and which files you replaced, kept, or merged.
 
 ## 5. Rules while installing
 
