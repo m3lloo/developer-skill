@@ -1,7 +1,7 @@
 # developer-skill
 
 [![CI](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.1.1-blue)
+![Version](https://img.shields.io/badge/version-0.1.2-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A one-package skill that makes an AI coding agent work like a senior developer: clean code,
@@ -24,7 +24,7 @@ Or, with a local clone of this repo:
 
 The AI copies the `developer/` folder into your project (for Claude Code, to
 `.claude/skills/developer/`), tells you what it did, and asks you to reload the session.
-It copies files only: it runs no scripts and installs no packages.
+It copies files only (and adds the skill folder to your `.gitignore`): it runs no scripts and installs no packages.
 
 ## What you get
 

@@ -78,14 +78,21 @@ What the folder contains (all of it is copied):
   later, when a task needs them.
 - Do not modify this repo or the source folder.
 - Do not commit, push, or tag in the user's project unless they ask.
-- The user may want the installed files kept out of version control or committed; ask once
-  if the project is a git repository, and follow the answer.
+- **Keep the skill out of the project's git history.** Add the installed paths to the
+  project's `.gitignore` (create the file if missing; skip any line already there):
+  `.claude/skills/developer/` or `.agents/skills/developer/` (whichever you installed), plus
+  `.cursor/rules/developer.mdc` if you created it. Do not run `git rm` or touch history: if
+  those files are already tracked, tell the user instead. The skill's own `AGENTS.md`
+  section is the one exception; it lives in the user's file, so leave it and mention it.
+  If the user says they want the skill committed, follow that and skip this step.
 
 ## 6. Finish
 
 Tell the user, briefly:
 
 - the destination path and what was copied (and the skill version from `VERSION`);
+- that the skill folder was added to `.gitignore` (so it is not committed), and that the
+  rules it learns for the project stay on this machine unless they say otherwise;
 - that they should restart or reload the session so the skill is picked up;
 - how it works: `SKILL.md` is read first and points to one topic file per task; Docker and
   AI features stay off unless they ask for them; nothing is installed or pushed without
