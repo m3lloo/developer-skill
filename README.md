@@ -1,7 +1,7 @@
 # developer-skill
 
 [![CI](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.1.2-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A one-package skill that makes an AI coding agent work like a senior developer: clean code,
@@ -32,7 +32,7 @@ The AI always follows a short set of rules and reads one topic file per task.
 
 | Area | File | Covers |
 |---|---|---|
-| Core | `SKILL.md` | Mindset, always-on rules, the router, and the Sync registry |
+| Core | `SKILL.md` | Mindset, always-on rules, and the router |
 | Code | `code-quality.md` | Structure, naming, no spaghetti code, safe cleanup of unused files |
 | Git | `git-and-releases.md` | Branching, Conventional Commits, no co-author lines, versioning, CI/CD, releases |
 | Docs | `docs.md` | README, changelog, `.gitignore`, kept in sync with the code |
@@ -58,7 +58,12 @@ Two open-source tools are bundled (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTI
   package without your approval, and it asks branch or `main` before a push.
 - **It keeps the project in sync.** When a change makes something else outdated (a report
   missing a new field, a policy missing a new tracker), it fixes it and records a one-line
-  rule in the **Sync registry** of your installed copy, so the check runs on every later push.
+  rule in the **Sync registry** of `.developer/project.md`, so the check runs on every later push.
+- **It adapts to your project in a separate file.** What it learns about your stack and shared
+  components goes in `.developer/project.md` (gitignored), so skill updates never overwrite it.
+  The skill is built for one developer on one machine, not for sharing rules across a team.
+- **UI is finished, not half-built.** Skeletons instead of spinners, a success dialog animated
+  with Motion and Anime.js when an action completes, plus empty, error, and confirm states.
 - **Docker and AI features are optional.** They stay off unless you ask. If you want Docker,
   the AI teaches you to set it up step by step.
 - **It scales to the project.** A small library gets a short README and no extra files; a
@@ -77,7 +82,7 @@ installing any of them:
 
 ```
 developer/                  The skill (this is what gets installed)
-  SKILL.md                  Always-on rules, router, Sync registry
+  SKILL.md                  Always-on rules and the router
   *.md                      One topic file per area
   design-engine/            Bundled UI design engine
   security-review/          Bundled security audit skill
@@ -97,8 +102,8 @@ versions, then ask your AI inside your project:
 > developer skill in this project.
 
 It compares versions, shows the changelog, warns you about files you edited by hand, and
-asks before changing anything. It always keeps your project's **Sync registry** and
-**Developer overrides** sections.
+asks before changing anything. Your project's **Sync registry**, **Developer overrides**, and
+adaptations live in `.developer/project.md`, which an update never touches.
 
 ## Contributing
 

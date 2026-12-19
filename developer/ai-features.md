@@ -3,7 +3,7 @@
 > Part of the `developer` skill. **This is optional.** Do not add LLM calls, AI SDKs, AI
 > assistants, embeddings, or "smart" generated content to a project unless the user asks for
 > an AI feature. Read this file only when they do. Use the project's own stack.
-> Honour the `## Developer overrides` section of `SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 ## 1. Before building
 

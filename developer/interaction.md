@@ -12,7 +12,7 @@
 > `opacity` only, one reveal at most, reduced-motion fallback, visible by default) win
 > where they are stricter. Avoid tilt, scroll-jacking, and a scroll-triggered fade on
 > every section.
-> Honour the `## Developer overrides` section of `SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 Create interactions that are clear, fast, and calm. Motion should help the user, never
 slow them down.
@@ -150,7 +150,8 @@ Rules for both:
 - Use the timing and easing tokens above; one scale across the app.
 - Keep animations interruptible and never block input while they run.
 - Follow Hallmark's motion limits: a hero entrance, hover and press, and at most one
-  reveal; never scroll-triggered card fades.
+  reveal; never scroll-triggered card fades. A dialog opening after a user action (such as
+  the success dialog) is a state change, not a reveal, so it is exempt.
 
 ## Interaction patterns
 
@@ -181,8 +182,42 @@ Rules for both:
 .progress__bar { height: 100%; background: #2563eb; transition: width var(--dur-base) var(--ease-out); }
 ```
 
-Rules: skeleton for content areas, spinner for short unknown waits (under ~2 s),
-progress bar when the percentage is known. Show a loader only after ~150 ms to avoid flicker.
+Rules: skeleton for every content area (never a spinner or "Loading…" text there), a small
+inline spinner only inside a submitting button or field, progress bar when the percentage is
+known. Show a skeleton only after ~150 ms to avoid flicker, and keep it up for at least
+~300 ms once shown. Respect reduced motion: use a static tint instead of the pulse.
+
+**Success dialog animation** (rules in `frontend.md`, "Success dialog"). Motion animates the
+dialog, Anime.js draws the check mark and staggers the text:
+
+```js
+import { animate } from "motion";
+import { createTimeline, stagger, svg } from "animejs";
+
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function showDone(dialog) {
+  dialog.hidden = false;
+  if (reduced()) return;
+  dialog.querySelectorAll(".done__text > *").forEach((el) => { el.style.opacity = 0; });
+  animate(dialog.querySelector(".done__card"),
+    { opacity: [0, 1], scale: [0.96, 1], y: [12, 0] },
+    { type: "spring", stiffness: 300, damping: 26 });
+  createTimeline({ defaults: { ease: "outQuad" } })
+    .add(svg.createDrawable(".done__check path"), { draw: ["0 0", "0 1"], duration: 450 })
+    .add(".done__text > *", { opacity: [0, 1], translateY: [8, 0], delay: stagger(70), duration: 300 }, "-=150");
+}
+
+function hideDone(dialog) {
+  if (reduced()) { dialog.hidden = true; return; }
+  animate(dialog.querySelector(".done__card"), { opacity: 0, scale: 0.98 }, { duration: 0.15 })
+    .finished.then(() => { dialog.hidden = true; });
+}
+```
+
+In React, wrap the dialog in `<AnimatePresence>` with `motion.div` for enter and exit, and run
+the Anime.js check draw in an effect that cancels on unmount. Keep the total under ~900 ms
+and never block the buttons while it runs.
 
 ### 2. State transitions
 

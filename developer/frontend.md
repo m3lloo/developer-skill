@@ -4,7 +4,7 @@
 > website, landing page, web app, dashboard, admin panel, internal tool, or a single
 > component. It works in **any stack** (static HTML/CSS, React, Next.js, Vue, Svelte,
 > Astro, Angular, Solid, Tailwind, or whatever the project already uses).
-> Honour the `## Developer overrides` section of `SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 **Hallmark is the one design engine.** It is bundled in the `design-engine/` folder next to this
 file (MIT licence in `design-engine/LICENSE`, source github.com/Nutlope/hallmark v2.0.0), so
@@ -180,9 +180,44 @@ Build these as part of the feature, in the same design system, not as an afterth
 - Return the real HTTP status code (never a "soft 404" with status 200), and keep the page
   lightweight.
 
-**Loading and feedback.** Skeleton screens for content, spinners for short waits, progress bars
-when known, disabled-with-spinner buttons while submitting, optimistic updates with undo,
-toasts for results (see `interaction.md`).
+**Loading: skeletons, never "Loading…".** Every place that waits for data (pages, lists,
+tables, cards, charts, dashboards, detail views, images, search results) shows a skeleton that
+matches the final layout, so nothing jumps when the content arrives.
+- Never a full-page or section spinner, and never the text "Loading…". Don't add a loading
+  state without its skeleton.
+- Build one reusable skeleton per component shape (card, row, table, avatar, text lines) and
+  use it everywhere; see `interaction.md` for the markup and timing.
+- The only spinner allowed is a small busy indicator inside a button or field that is
+  submitting (Hallmark's rule). Use a progress bar when the percentage is known.
+- Optimistic updates with undo and toasts for small results (see `interaction.md`).
+
+**Success dialog.** When a user-facing action finishes (saved, created, sent, paid, imported,
+deleted, submitted, a long task done), show a done dialog:
+- Open it **only after the action has really completed**: the server confirmed it, the data is
+  saved, and the screen's state (lists, counts, caches) is already updated behind the dialog.
+  Never show it optimistically, and on failure show the error state instead.
+- Content: a check mark, a headline naming what was done ("Invoice sent"), one line with the
+  real result (name, count, where to find it), and a primary action (View it, Done) plus an
+  optional secondary action (Create another).
+- Accessible: `role="dialog"` with `aria-modal`, focus moves in and returns on close, Esc and
+  the close button work, and it announces itself to screen readers. Phones get a bottom
+  sheet or a centered card that fits at 320px.
+- Animate it with **Motion** (dialog enter and exit) and **Anime.js** (check mark draw and a
+  short stagger of the text), following `interaction.md`. Respect reduced motion.
+- Use the project's one dialog component for all of them; don't use it for trivial changes
+  (a toggle, a copy), where a toast is enough.
+
+**Additional UI patterns (run this checklist on every feature).** Each screen or feature
+with the matching situation gets the matching pattern, in the same design system:
+- waits for data: **skeleton** · finished action: **success dialog** · no data: **empty state**
+- a failure: **error state with retry** · destructive action: **confirm dialog** naming the item
+- small result (copied, saved draft): **toast** · submitting: **busy button, disabled while it runs**
+- form: **inline validation** and unsaved-changes warning · long task: **progress** with a
+  known total · lost connection: **offline banner** · unknown route: **404 page**
+
+When you find another UI pattern the project needs, add it here only if it applies to every
+project; project-specific ones go in the project's adaptations file (`SKILL.md`, "Project
+adaptations").
 
 **Other components to include when the system needs them** (skip the ones it doesn't):
 - **Navigation:** responsive nav with a mobile menu, breadcrumbs, tabs, a command palette

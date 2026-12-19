@@ -6,7 +6,7 @@
 > **security-audit** skill from Cloudflare (`security-review/`, MIT licence in
 > `security-review/LICENSE`, source github.com/cloudflare/security-audit-skill), so nobody
 > needs to download that repo. Inside its files, `$SKILL_DIR` is the `security-review/` folder.
-> Honour the `## Developer overrides` section of `SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 The entry point is `security-review/SKILL.md`. Read it before doing audit work. This file only
 says when to use it and how it fits the rest of the `developer` skill.
