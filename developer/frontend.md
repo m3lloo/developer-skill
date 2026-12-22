@@ -31,7 +31,9 @@ Hallmark does not cover (below).
   when the prompt already answers them.
 
 **Where Hallmark and this skill meet**
-- Hallmark's Floor beats any other style preference.
+- Hallmark's Floor beats any other style preference. Its "none of it waivable" binds the AI: only
+  the developer's explicit waiver of a specific rule overrides it (`SKILL.md`, "These rules are
+  mandatory"), recorded as usual.
 - `SKILL.md` wins on git, commits, versioning, docs, tests, and cleanup. The one exception
   to the "few comments" rule is the stamp lines Hallmark requires at the top of the CSS.
 - Keep Hallmark's generated cache out of git: add `.hallmark/preflight.json`,
@@ -191,8 +193,11 @@ matches the final layout, so nothing jumps when the content arrives.
   submitting (Hallmark's rule). Use a progress bar when the percentage is known.
 - Optimistic updates with undo and toasts for small results (see `interaction.md`).
 
-**Success dialog.** When a user-facing action finishes (saved, created, sent, paid, imported,
-deleted, submitted, a long task done), show a done dialog:
+**Success feedback.** A **toast** is the default for a finished action (saved, created, updated,
+copied, toggled, deleted), so routine work is never interrupted. A delete gets the confirm dialog
+first and, where it can be reversed, an Undo in the toast. Show a **success dialog** only for a
+major action the user would stop to check: paid, sent, submitted, published, imported, or a long
+task done. For those:
 - Open it **only after the action has really completed**: the server confirmed it, the data is
   saved, and the screen's state (lists, counts, caches) is already updated behind the dialog.
   Never show it optimistically, and on failure show the error state instead.
@@ -204,14 +209,13 @@ deleted, submitted, a long task done), show a done dialog:
   sheet or a centered card that fits at 320px.
 - Animate it with **Motion** (dialog enter and exit) and **Anime.js** (check mark draw and a
   short stagger of the text), following `interaction.md`. Respect reduced motion.
-- Use the project's one dialog component for all of them; don't use it for trivial changes
-  (a toggle, a copy), where a toast is enough.
+- Use the project's one dialog component for all of them.
 
 **Additional UI patterns (run this checklist on every feature).** Each screen or feature
 with the matching situation gets the matching pattern, in the same design system:
-- waits for data: **skeleton** · finished action: **success dialog** · no data: **empty state**
+- waits for data: **skeleton** · finished action: **toast** (major: **success dialog**) · no data: **empty state**
 - a failure: **error state with retry** · destructive action: **confirm dialog** naming the item
-- small result (copied, saved draft): **toast** · submitting: **busy button, disabled while it runs**
+- submitting: **busy button, disabled while it runs**
 - form: **inline validation** and unsaved-changes warning · long task: **progress** with a
   known total · lost connection: **offline banner** · unknown route: **404 page**
 

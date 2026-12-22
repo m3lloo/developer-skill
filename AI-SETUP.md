@@ -35,13 +35,19 @@ Work out which agent you are, then install to the matching place. Always copy th
 | Cursor | Copy to `<project>/.agents/skills/developer/`, then create `<project>/.cursor/rules/developer.mdc` with the body of `SKILL.md` (no frontmatter; add `alwaysApply: true` and a `description:` taken from it) and change the file references in it to `.agents/skills/developer/<file>` |
 | Codex, Copilot, or any agent that reads `AGENTS.md` | Copy to `<project>/.agents/skills/developer/`, then append the body of `SKILL.md` to `<project>/AGENTS.md` under a `## Developer skill` heading (create the file if missing) and change the file references to `.agents/skills/developer/<file>` |
 
+For an `AGENTS.md` install, `AGENTS.md` is usually committed but the skill folder is not. Start the
+`## Developer skill` section with this line, and keep it when updating:
+
+> The files this section points to are local and not in git. If they are missing, tell the user
+> and offer to install them from <the URL of the skill repository>.
+
 If you are not sure which agent you are, ask the user.
 
 What the folder contains (all of it is copied):
 
 - `SKILL.md`: rules that always apply and the router
 - topic files: `git-and-releases.md`, `docs.md`, `testing.md`, `code-quality.md`,
-  `backend.md`, `database.md`, `deploy.md`, `observability.md`, `frontend.md`,
+  `backend.md`, `reliability.md`, `database.md`, `deploy.md`, `observability.md`, `frontend.md`,
   `interaction.md`, `security.md`, `legal.md`, `ai-features.md`
 - bundled tools: `design-engine/` (UI design engine) and `security-review/` (security audit
   skill)
@@ -88,8 +94,12 @@ for this project) live here, not in `SKILL.md`, so no update can lose them.
 3. Older: read this repo's `CHANGELOG.md`, summarise what changed since the installed version,
    and **ask before updating**.
 4. **Check for local edits first.** Compare the installed files with the files of the installed
-   version (from the repo's git history or tag `v<installed version>`). If you cannot compare,
-   treat every file as possibly edited. List any file the user changed by hand and ask, per
+   version, tag `v<installed version>`. A `--depth 1` clone does not hold older tags, so fetch it
+   into the temporary clone first:
+   `git -C <temp folder> fetch --depth 1 origin tag v<installed version>`, then read each file with
+   `git -C <temp folder> show v<installed version>:developer/<file>`. With a local copy of the repo,
+   use its tags and do not fetch into it without asking. Ignore line-ending differences. Only if the
+   tag cannot be read, say so and treat every file as possibly edited. List any file the user changed by hand and ask, per
    file: keep their version, merge, or overwrite. Never overwrite silently.
 5. Replace the skill files with the new ones. The project's own rules live outside the skill,
    in `<project>/.developer/project.md` (`## Sync registry`, `## Developer overrides`, and

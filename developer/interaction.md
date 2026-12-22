@@ -61,6 +61,14 @@ Define the scale once as tokens and reuse it everywhere.
   --dur-fast: 120ms;
   --dur-base: 250ms;
   --dur-slow: 400ms;
+
+  /* placeholders: map to the project's own tokens */
+  --color-muted: #e5e7eb;
+  --color-track: #d1d5db;
+  --color-accent: #2563eb;
+  --color-on-accent: #fff;
+  --shadow-raised: 0 12px 24px rgb(0 0 0 / 0.1);
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.3);
 }
 ```
 
@@ -82,7 +90,7 @@ needs no library and works in every stack.
   transition: transform var(--dur-base) var(--ease-out),
               box-shadow var(--dur-base) var(--ease-out);
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgb(0 0 0 / 0.1); }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-raised); }
 ```
 
 Reach for a JS animation library only when CSS can't do it: interruptible springs,
@@ -160,7 +168,7 @@ Rules for both:
 **Skeleton screens** preserve layout while content loads, so nothing jumps.
 
 ```css
-.skeleton { background: #e5e7eb; border-radius: 8px; animation: pulse 2s ease-in-out infinite; }
+.skeleton { background: var(--color-muted); border-radius: 8px; animation: pulse 2s ease-in-out infinite; }
 ```
 ```html
 <div class="card-skeleton" aria-busy="true">
@@ -174,12 +182,13 @@ Rules for both:
 
 ```html
 <div class="progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
-  <div class="progress__bar" style="width:40%"></div>
+  <div class="progress__bar" style="transform:scaleX(.4)"></div>
 </div>
 ```
 ```css
-.progress { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-.progress__bar { height: 100%; background: #2563eb; transition: width var(--dur-base) var(--ease-out); }
+.progress { height: 8px; background: var(--color-muted); border-radius: 999px; overflow: hidden; }
+.progress__bar { height: 100%; background: var(--color-accent); transform-origin: left;
+                 transition: transform var(--dur-base) var(--ease-out); }
 ```
 
 Rules: skeleton for every content area (never a spinner or "Loading…" text there), a small
@@ -227,11 +236,11 @@ Toggle with a smooth thumb (CSS only; works in any framework by binding `aria-ch
 <button class="toggle" role="switch" aria-checked="false"><span class="toggle__thumb"></span></button>
 ```
 ```css
-.toggle { position: relative; width: 48px; height: 24px; border-radius: 999px; background: #d1d5db;
+.toggle { position: relative; width: 48px; height: 24px; border-radius: 999px; background: var(--color-track);
           transition: background-color var(--dur-base); }
-.toggle[aria-checked="true"] { background: #2563eb; }
+.toggle[aria-checked="true"] { background: var(--color-accent); }
 .toggle__thumb { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%;
-                 background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .3);
+                 background: var(--color-on-accent); box-shadow: var(--shadow-thumb);
                  transition: transform var(--dur-base) var(--spring); }
 .toggle[aria-checked="true"] .toggle__thumb { transform: translateX(24px); }
 ```
@@ -311,7 +320,7 @@ button.addEventListener("click", (e) => {
 ```
 ```css
 .btn--ripple { position: relative; overflow: hidden; }
-.ripple { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgb(255 255 255 / .3);
+.ripple { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--color-on-accent); opacity: .3;
           transform: translate(-50%, -50%) scale(0); animation: ripple 600ms var(--ease-out) forwards; }
 @keyframes ripple { to { transform: translate(-50%, -50%) scale(40); opacity: 0; } }
 ```

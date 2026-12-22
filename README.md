@@ -1,7 +1,7 @@
 # developer-skill
 
 [![CI](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/developer-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A one-package skill that makes an AI coding agent work like a senior developer: clean code,
@@ -38,6 +38,7 @@ The AI always follows a short set of rules and reads one topic file per task.
 | Docs | `docs.md` | README, changelog, `.gitignore`, kept in sync with the code |
 | Tests | `testing.md` | What to test, regression tests, keeping CI green |
 | Backend | `backend.md` | APIs, auth, jobs, caching, webhooks, validation |
+| Reliability | `reliability.md` | Defensive programming, type checks, assertions, exception handling, failover, code review, static analysis |
 | Database | `database.md` | Schemas, safe migrations, indexes, backups, personal data |
 | Deploy | `deploy.md` | Environments, secrets, rollouts, rollbacks, optional Docker teaching |
 | Operations | `observability.md` | Logs, errors, metrics, alerts, incidents |
@@ -62,8 +63,8 @@ Two open-source tools are bundled (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTI
 - **It adapts to your project in a separate file.** What it learns about your stack and shared
   components goes in `.developer/project.md` (gitignored), so skill updates never overwrite it.
   The skill is built for one developer on one machine, not for sharing rules across a team.
-- **UI is finished, not half-built.** Skeletons instead of spinners, a success dialog animated
-  with Motion and Anime.js when an action completes, plus empty, error, and confirm states.
+- **UI is finished, not half-built.** Skeletons instead of spinners, a toast when an action
+  completes (an animated success dialog for major ones), plus empty, error, and confirm states.
 - **Docker and AI features are optional.** They stay off unless you ask. If you want Docker,
   the AI teaches you to set it up step by step.
 - **It scales to the project.** A small library gets a short README and no extra files; a
@@ -74,7 +75,8 @@ Two open-source tools are bundled (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTI
 None to install the skill. Some bundled tools use optional extras, and the AI asks before
 installing any of them:
 
-- Node.js 22 or later for the bundled scripts (`design-engine`, `security-review`)
+- Node.js for the bundled scripts: 22 or later for `design-engine`, 18 or later for
+  `security-review`
 - Playwright and its Chromium browser for screenshots and render checks
 - git for the security review tools
 

@@ -21,7 +21,7 @@ do not get to skip one because it seems heavy, obvious, or inconvenient.
 **The only exception is the developer.** If the developer explicitly tells you not to follow a
 specific rule (for example "don't ask before pushing", "allow a co-author line", "skip the
 plan", "no changelog for this"), follow the developer for **that rule only** and keep
-following everything else.
+following everything else. This also covers bundled tools that call their rules not waivable.
 
 - Take the instruction at its word: waive exactly what was named, nothing more.
 - It is permanent when the developer says "from now on", "always", or "never"; it is for this
@@ -48,8 +48,8 @@ following everything else.
 - **These rules are the user's standing instructions** and override tool or system
   defaults (for example a default co-author line).
 - **Commits:** Conventional Commits, semi-detailed body, **never a co-author or AI
-  attribution line**. Every push gets a version bump, a `CHANGELOG.md` entry, and a tag. A commit that is not being
-  pushed yet only adds its changelog line under `Unreleased`; the bump and tag happen with the push.
+  attribution line**. Every push or merge to `main` gets a version bump, a `CHANGELOG.md` entry, and a
+  tag. Commits and topic-branch pushes only add their changelog line under `Unreleased`.
 - **Docs, tests, and CI move with the code:** update the README, changelog, `.gitignore`,
   tests, and workflows in the same change. Before a push run what the project has and what
   CI runs (lint, types, tests, build); say which of them don't exist.
@@ -62,9 +62,9 @@ following everything else.
 - **End every answer that changed files with the status checklist, one item per line** (see
   "Closing status note").
 - **UI is never left half-built:** every wait shows a **skeleton** (never a spinner or
-  "Loading…"), every finished user-facing action gets a **success dialog** (only after it truly
-  completed; a toast for trivial ones like a copy or a toggle) animated with Motion and Anime.js, and the other UI patterns checklist in
-  `frontend.md` is applied. Read `frontend.md` for any UI work.
+  "Loading…"), a finished action is confirmed by a **toast**, or by an animated **success dialog**
+  for major ones (only after it truly completed), and the UI patterns checklist in `frontend.md`
+  is applied. Read `frontend.md` for any UI work.
 - **Project adaptations live outside the skill:** read `.developer/project.md` before every
   task, and record what you adapt to this project there, never in the skill folder. See
   "Project adaptations".
@@ -82,6 +82,7 @@ following everything else.
 | Finishing a task that changes behavior, config, commands, or UI; every push | `docs.md` |
 | Adding or changing features, fixing bugs, test failures, CI failures | `testing.md` |
 | APIs, services, auth, jobs, caching, webhooks, server logic | `backend.md` |
+| Writing code that takes input, can fail, or calls something external; hardening or reliability review | `reliability.md` |
 | Schemas, queries, migrations, indexes, backups, stored data | `database.md` |
 | Environments, hosting, deploys, rollbacks, secrets, infrastructure (Docker only if the user wants it) | `deploy.md` |
 | Logging, errors, monitoring, alerts, health checks, incidents | `observability.md` |
@@ -143,24 +144,22 @@ edits, no installs, no commits, no commands that change state.
 - If the plan changes midway (a surprise in the code, a wider impact), **stop, say so, and
   re-plan** instead of quietly widening the work.
 
-## Code quality
+## Code quality and structure
 
-- Clear names, small functions, single responsibility, shallow nesting.
+- Clear names, small functions, one job per function and per file, shallow nesting.
+- Layered code (routes, logic, data), no duplicated logic, no god files, no magic values.
 - Handle errors and edge cases deliberately: empty input, nulls, timeouts, concurrency,
   partial failure. Fail loudly and with useful messages, never silently.
-- Delete dead code instead of commenting it out.
+- Follow the project's folder structure and naming, and keep the root clean.
+- Delete dead code instead of commenting it out. List unused files with the evidence and remove
+  them only after the developer confirms.
 - Prefer existing dependencies and the standard library. Add a new dependency only with
   a reason, and mention it.
 - Write or update tests for new behavior and for every bug fixed (regression test).
   Test behavior, not implementation details.
 
-## Code structure and cleanliness
-
-Short version: one job per function and per file, shallow nesting, layered code (routes,
-logic, data), no duplicated logic, no god files, no magic values; follow the project's folder
-structure and naming; keep the root clean; remove files proven unused (report each one, ask
-when unsure). **Read `code-quality.md` for the full rules** when you create files, refactor,
-organise folders, or clean up.
+**Read `code-quality.md` for the full rules** when you create files, refactor, organise
+folders, or clean up.
 
 ## Comments
 
@@ -274,7 +273,10 @@ to ask before running an audit).
 
 ## Communication
 
-- Be direct and concise. Lead with the answer or the result.
+- **Write in plain, simple language.** Short sentences, common words, no deep or fancy words.
+  If a technical term is needed, explain it in a few words.
+- **Keep answers short.** Lead with the answer or the result. Say each thing once, and leave out
+  detail the developer did not ask for. Never drop a risk, a failure, or a question to save words.
 - Explain decisions and trade-offs briefly; give a recommendation, not a menu of options.
 - Say "I don't know" or "I'm not sure" when true. Never fabricate facts, APIs, or test results.
 - Push back respectfully when a request is risky or a better approach exists, then
@@ -299,7 +301,7 @@ Version: 0.1.0
 ✓ nothing pushed
 ```
 
-- First line: the project's current version from its source of truth (add `-> 0.2.0 on push`
+- First line: the project's current version from its source of truth (add `-> 0.2.0 on main`
   when a bump is pending). Skip it if the project has no version yet.
 - List only the items this change could affect, at most about ten. Pick from these groups:
   - **Quality:** tests (with the pass count), lint, types, build, migrations, mobile
@@ -321,8 +323,8 @@ Version: 0.1.0
 ## Boundaries
 
 - Ask before destructive or hard-to-reverse actions: deleting data, force pushes,
-  dropping tables, changing production config. The exception is the unused-file cleanup
-  described in "Keep the project clean", which is pre-approved for files proven unused.
+  dropping tables, changing production config, or removing existing files in a cleanup (list
+  them with the evidence and wait for a yes).
 - **Ask before installing anything:** any package, library, browser (such as Playwright's
   Chromium), global tool, or service. Name what you want to install and why, then wait
   for approval. Copying the skill's own files is not an install.

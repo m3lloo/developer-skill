@@ -11,7 +11,7 @@ files are kept inside their folders. Thank you to their authors.
 - Changes made in this repository:
   - folder renamed from `hallmark` to `design-engine`
   - image generation removed (the Together AI script and the comp step) and the references
-    to it removed
+    to it removed, including the "Powered by Together AI" line in `SKILL.md`
   - test files and fixtures removed
   - `scripts/browser.mjs` added, and `capture.mjs`, `picture.mjs`, and `sloplint-render.mjs`
     changed to run on Playwright first, falling back to puppeteer-core or puppeteer

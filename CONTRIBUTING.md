@@ -25,7 +25,8 @@ Thank you for helping improve the skill. Small, focused changes are easiest to r
 - Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`).
 - Write a short body explaining what changed and why.
 - Do not add co-author or AI attribution lines.
-- Maintainers bump `developer/VERSION`, date the changelog, and tag when merging.
+- Contributors leave the version alone. Maintainers bump `developer/VERSION`, date the
+  changelog, and tag when the change reaches `main`.
   A minor or major version creates a GitHub Release automatically once CI passes.
 
 ## Reporting problems

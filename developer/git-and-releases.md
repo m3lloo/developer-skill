@@ -14,8 +14,8 @@ follow it.
   Cache dependencies and fail fast.
 - `release.yml` runs only **after CI passes** (`workflow_run` on `ci.yml`, success only)
   and publishes a GitHub Release from the changelog entry, but only when the push
-  qualifies (see "Releases" below in this file). Every push gets a version and a tag; not every
-  push gets a release.
+  qualifies (see "Releases" below in this file). Every push to `main` gets a version and a tag;
+  not every one gets a release.
 - Never put secrets in workflow files; use the CI secret store.
 - Run the same checks locally before pushing. Don't hand over work that would fail CI.
 - Keep `main` always releasable and merge only with passing CI.
@@ -32,8 +32,8 @@ follow it.
 - When the topic is finished, tell the user so it can be merged, then the branch can be deleted.
 
 **Releases (auto for major and minor updates)**
-- Every push gets a version bump and a `vX.Y.Z` tag, but a GitHub Release is created only
-  for pushes worth releasing.
+- Every push or merge to `main` gets a version bump and a `vX.Y.Z` tag, but a GitHub Release
+  is created only for changes worth releasing.
 - `release.yml` publishes a release when CI has passed **and** either the bump is `MAJOR`
   or `MINOR` (the patch number is `0`, e.g. `2.0.0` or `1.4.0`) or the head commit has
   the footer `Release: yes`.
@@ -47,20 +47,23 @@ follow it.
 - If the project's rules would make it release on every push, don't; fall back to asking.
 - Tell the user whether a release will be created and why.
 
-**Versioning (every push gets a version bump)**
+**Versioning (every change that reaches `main` gets a version bump)**
 - Use Semantic Versioning `MAJOR.MINOR.PATCH`:
   - `PATCH`: bug fixes, small tweaks, docs, refactors.
   - `MINOR`: new backward-compatible features.
   - `MAJOR`: breaking changes.
-- Before each push, bump the version in the project's source of truth (`package.json`,
+- Before a push or merge to `main`, bump the version in the project's source of truth (`package.json`,
   `pyproject.toml`, `Cargo.toml`, a `VERSION` file, etc.). Never leave versions in
   several places out of sync.
 - Update `CHANGELOG.md` (Keep a Changelog format) with a dated entry for that version.
   Typos and formatting-only changes need no changelog line.
 - **When to bump:** a plain "commit it" request makes the commit with its changelog line under
-  `## [Unreleased]`, but no version bump, no tag, and no push. When the user asks to push (or
-  tag), do the bump: move the `Unreleased` entries under the new dated version heading, update
-  the version file, and tag the release `vX.Y.Z` on that bump commit.
+  `## [Unreleased]`, but no version bump, no tag, and no push.
+- A push to a **topic branch** also keeps its lines under `Unreleased`, with no bump and no tag,
+  so parallel branches never claim the same version.
+- When the change goes to `main` (a direct push, or merging its branch), do the bump: move the
+  `Unreleased` entries under the new dated version heading, update the version file, and tag
+  `vX.Y.Z` on the commit that lands on `main` (after the merge if it squashes or rebases).
 - Pre-1.0 projects: breaking changes bump `MINOR`; a feature also bumps `MINOR` (0.1.0 to
   0.2.0), which counts as a minor release (see Releases).
 - If the user doesn't say how big the change is, choose the bump yourself from the
@@ -78,7 +81,7 @@ follow it.
 - One logical change per commit: split independent changes (a feature and an unrelated fix
   are two commits); keep them together when they share code and can't be separated cleanly,
   and say so. Subject
-  under ~70 characters, imperative mood. Each commit adds its own changelog line under `Unreleased`; the push then adds one
+  under ~70 characters, imperative mood. Each commit adds its own changelog line under `Unreleased`; going to `main` then adds one
   final `chore(release)` commit (or amends the last unpushed commit) that does the version
   bump and dates the changelog heading.
 - The commit type decides the version bump (`fix` = patch, `feat` = minor, breaking = major).
@@ -99,7 +102,7 @@ follow it.
   ```
 
 **Limits**
-- Write the changelog line as part of the work, and do the version bump when pushing; only
+- Write the changelog line as part of the work, and do the version bump when going to `main`; only
   commit, push, or tag when the user asks. Before a push, ask **one** message: branch or `main`, and (only if the size is
   borderline) a release. Never push on an earlier answer. Never force-push,
   and never push straight to `main` if the project uses pull requests.

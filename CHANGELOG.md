@@ -6,6 +6,31 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+### Added
+
+- `reliability.md`: defensive programming, type checking, assertions, exception handling,
+  failover and disaster recovery, code review, and static analysis, with pointers to the topic
+  files that already cover the other error, resilience, and quality techniques.
+
+### Changed
+
+- Answers use short, simple sentences and common words.
+- The version is bumped and tagged only when a change reaches `main`; topic-branch pushes stay
+  under `Unreleased`.
+- A toast is the default success feedback; the success dialog is kept for major actions.
+- Cleanup of existing files needs the developer's confirmation.
+- A developer's explicit waiver also overrides the design engine's Floor.
+
+### Fixed
+
+- Updates fetch the installed version's tag, so local edits can be detected from a shallow clone.
+- `AGENTS.md` installs say that the referenced files are local and may be missing.
+- `interaction.md` examples use tokens and no longer animate `width`.
+- The validator checks for co-author lines and the README version badge.
+- Stated Node versions, and a leftover "Powered by Together AI" line.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

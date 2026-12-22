@@ -64,11 +64,16 @@ if (!top) fail('CHANGELOG.md has no released version heading');
 else if (top[1] !== version) fail(`VERSION is ${version} but the newest CHANGELOG entry is ${top[1]}`);
 if (!/^## \[Unreleased\]/m.test(changelog)) fail('CHANGELOG.md needs an "## [Unreleased]" heading');
 
+// README badge matches VERSION
+if (!readmeText.includes(`/badge/version-${version}-`)) fail(`README.md version badge does not show ${version}`);
+
 // Policy checks: no co-author lines in our own docs, no obvious secrets
 const SELF = ['README.md', 'AI-SETUP.md', 'AGENTS.md', 'CONTRIBUTING.md', ...topics.map((t) => `developer/${t}`),
   'developer/SKILL.md'];
 for (const f of SELF) {
   const text = read(join(ROOT, f));
+  // Only real trailers: the docs may mention the phrase inside a sentence or code span.
+  if (/^\s*(Co-Authored-By:.*<[^>]+@[^>]+>|(🤖 )?Generated with \[)/im.test(text)) fail(`${f} contains a co-author or AI attribution line`);
   if (/AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}/.test(text)) fail(`${f} looks like it contains a secret`);
 }
 

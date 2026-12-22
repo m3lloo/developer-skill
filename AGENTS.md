@@ -16,6 +16,7 @@ this repository, and install nothing else.
 - `developer/design-engine/` and `developer/security-review/` are bundled third-party tools.
   Change them only to re-vendor an upstream release, and record the change in
   [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-- Every push needs a version bump in `developer/VERSION` and a `CHANGELOG.md` entry.
+- Every push or merge to `main` needs a version bump in `developer/VERSION` and a dated
+  `CHANGELOG.md` entry. Topic branches only add lines under `Unreleased`.
 - Do not add a co-author or AI attribution line to commits or pull requests.
 - Never commit, push, or tag unless the user asks.
