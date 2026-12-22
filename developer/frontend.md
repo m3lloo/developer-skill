@@ -139,7 +139,8 @@ by eye too. On top of Hallmark:
 
 ### Icons: Lucide
 
-Use **Lucide** (lucide.dev) for every UI icon, never emoji, mixed icon sets, or hand-drawn SVGs.
+**If the project already uses an icon set, keep it** and apply the rules below to it. Otherwise use
+**Lucide** (lucide.dev) for every UI icon. Never use emoji, mixed icon sets, or hand-drawn SVGs.
 - Packages by stack: `lucide-react`, `lucide-vue-next`, `lucide-svelte`, `lucide-solid`,
   `@lucide/astro`, `lucide-angular`, or `lucide` / `lucide-static` for plain HTML. Import
   only the icons used (tree-shaken), never the whole set. Ask before installing (see `SKILL.md`).
@@ -149,9 +150,9 @@ Use **Lucide** (lucide.dev) for every UI icon, never emoji, mixed icon sets, or 
   (`aria-label` or visible-hidden text) and a tooltip.
 - Pick the icon that matches the meaning and use the same icon for the same action everywhere
   (one "delete", one "edit", one "add").
-- Brand logos are not in Lucide: use the brand's official SVG and keep its colours.
+- Brand logos are not UI icons: use the brand's official SVG and keep its colours.
 - Where Hallmark's themes name an icon treatment, follow the theme's look (weight, colour) but
-  keep Lucide as the source.
+  keep the project's one icon set as the source.
 
 ### System states and pages (include what the system needs)
 
@@ -219,9 +220,8 @@ with the matching situation gets the matching pattern, in the same design system
 - form: **inline validation** and unsaved-changes warning · long task: **progress** with a
   known total · lost connection: **offline banner** · unknown route: **404 page**
 
-When you find another UI pattern the project needs, add it here only if it applies to every
-project; project-specific ones go in the project's adaptations file (`SKILL.md`, "Project
-adaptations").
+When you find another UI pattern the project needs, record it in `.developer/project.md`
+(`SKILL.md`, "Project adaptations"), never in this file.
 
 **Other components to include when the system needs them** (skip the ones it doesn't):
 - **Navigation:** responsive nav with a mobile menu, breadcrumbs, tabs, a command palette

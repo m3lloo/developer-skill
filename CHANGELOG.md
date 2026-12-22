@@ -6,6 +6,24 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- The validator checks that references to sections in topic files resolve, and that `SKILL.md`
+  stays under a word limit.
+
+### Changed
+
+- `SKILL.md` is about a quarter shorter: repeated rules are stated once.
+- A project's existing icon set is kept; Lucide is the default only when there is none.
+- A missing README or changelog is offered instead of created without asking.
+- `.developer/project.md` is created only once the AI may change files, not while planning.
+
+### Fixed
+
+- `frontend.md` no longer tells the AI to add project patterns to the skill's own file.
+- `testing.md` no longer suggests `git stash`, which could sweep up unfinished work.
+- References to sections that did not exist in `docs.md`, `interaction.md`, and `SKILL.md`.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

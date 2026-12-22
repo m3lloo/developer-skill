@@ -7,11 +7,11 @@
 Docs are part of the change. Code that changes behavior is not done until the docs match.
 
 - Update docs in the **same change** as the code, never "later". A stale doc is a bug.
-- Keep these current. Create a missing `README.md` and `CHANGELOG.md` (small ones); for
-  `docs/`, API docs, and the rest, create them only when the project needs them:
+- Keep these current. If `README.md` or `CHANGELOG.md` is missing, offer to create a small one
+  and wait for a yes; offer `docs/`, API docs, and the rest only when the project needs them:
   - `README.md`: what the project is, setup, run, test, build, and deploy steps, and
     a short project structure overview.
-  - `CHANGELOG.md`: one entry per version (see versioning above).
+  - `CHANGELOG.md`: one entry per version (see `git-and-releases.md`, "Versioning").
   - `docs/`: deeper guides, architecture notes, and decisions, only when the README
     would get too long.
   - `.env.example`: every environment variable, with a short description.

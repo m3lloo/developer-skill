@@ -196,7 +196,7 @@ inline spinner only inside a submitting button or field, progress bar when the p
 known. Show a skeleton only after ~150 ms to avoid flicker, and keep it up for at least
 ~300 ms once shown. Respect reduced motion: use a static tint instead of the pulse.
 
-**Success dialog animation** (rules in `frontend.md`, "Success dialog"). Motion animates the
+**Success dialog animation** (rules in `frontend.md`, "Success feedback"). Motion animates the
 dialog, Anime.js draws the check mark and staggers the text:
 
 ```js

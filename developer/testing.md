@@ -11,8 +11,9 @@
 - **Changed behavior:** update the existing tests that cover it. Never leave a test that
   asserts the old behavior.
 - **Bug fix:** add a regression test that fails before the fix and passes after. Prove it:
-  write the test first, or temporarily revert the fix (`git stash` the source change), see
-  the test fail, restore the fix, and see it pass.
+  write the test first and see it fail, then fix and see it pass. If the fix came first, undo
+  only your own fix by hand, see the test fail, and put it back. Don't use `git stash` or
+  `git checkout` for this: they can sweep up the developer's unfinished work.
 - **Removed feature:** delete its tests, fixtures, and mocks.
 - Update test data, fixtures, snapshots, and mocks when models or APIs change.
 - Follow the project's test framework and layout. Don't introduce a second one.

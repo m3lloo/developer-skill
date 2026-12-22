@@ -32,7 +32,7 @@ The AI always follows a short set of rules and reads one topic file per task.
 
 | Area | File | Covers |
 |---|---|---|
-| Core | `SKILL.md` | Mindset, always-on rules, and the router |
+| Core | `SKILL.md` | Always-on rules and the router |
 | Code | `code-quality.md` | Structure, naming, no spaghetti code, safe cleanup of unused files |
 | Git | `git-and-releases.md` | Branching, Conventional Commits, no co-author lines, versioning, CI/CD, releases |
 | Docs | `docs.md` | README, changelog, `.gitignore`, kept in sync with the code |

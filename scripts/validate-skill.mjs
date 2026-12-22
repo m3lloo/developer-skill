@@ -55,6 +55,30 @@ for (const t of topics) {
   }
 }
 
+// Section references such as `file.md` §3 or `file.md`, "Section" must point to a real section
+const sections = (file) => {
+  const text = read(join(SKILL, file)).replace(/```[\s\S]*?```/g, '');
+  const headings = [...text.matchAll(/^#{2,4} (.+)$/gm)].map((m) => m[1]);
+  const bold = [...text.matchAll(/^\*\*(.+?)\*\*/gm)].map((m) => m[1]);
+  return { headings, titles: [...headings, ...bold].map((s) => s.replace(/^\d+[A-Z]?\. /, '').toLowerCase()) };
+};
+for (const f of ['SKILL.md', ...topics]) {
+  const text = read(join(SKILL, f)).replace(/\s+/g, ' ');
+  for (const m of text.matchAll(/`([A-Za-z][A-Za-z-]*\.md)`,? \(?(?:"([^"]+)"|§ ?(\d+)(?: and § ?(\d+))?)/g)) {
+    if (m[1] !== 'SKILL.md' && !topics.includes(m[1])) continue;
+    const { headings, titles } = sections(m[1]);
+    if (m[2] && !titles.some((t) => t.startsWith(m[2].toLowerCase()))) fail(`${f} cites a missing section: ${m[1]} "${m[2]}"`);
+    for (const n of [m[3], m[4]].filter(Boolean)) {
+      if (!headings.some((h) => h.startsWith(`${n}. `))) fail(`${f} cites a missing section: ${m[1]} §${n}`);
+    }
+  }
+}
+
+// SKILL.md loads on every task, so keep it short
+const MAX_WORDS = 2500;
+const words = skillText.trim().split(/\s+/).length;
+if (words > MAX_WORDS) fail(`SKILL.md has ${words} words (limit ${MAX_WORDS}); move detail to a topic file`);
+
 // Version: semver, and the top released changelog version matches
 const version = read(join(SKILL, 'VERSION')).trim();
 if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`developer/VERSION is not semver: "${version}"`);
